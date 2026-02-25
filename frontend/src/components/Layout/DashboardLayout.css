@@ -1,0 +1,33 @@
+.dashboard-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-container {
+    display: flex;
+    flex: 1;
+    /* margin-top removed to fix gap with sticky navbar */
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: var(--spacing-xl);
+    margin-left: 60px;
+    /* Width of compact sidebar */
+    transition: margin-left 0.3s ease;
+    background: var(--bg-secondary);
+    min-height: calc(100vh - 60px);
+    padding: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+    .dashboard-content {
+        margin-left: 0;
+        padding: var(--spacing-md);
+    }
+
+    .dashboard-content.sidebar-collapsed {
+        margin-left: 0;
+    }
+}

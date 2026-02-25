@@ -1,0 +1,52 @@
+{
+  "name": "jj-vegetables-app",
+  "version": "1.0.0",
+  "description": "JJ VEGETABLES",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "author": "JJ Vegetables",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "tree-kill": "^1.2.2"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.jjvegetables.app",
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "package.json",
+      "frontend/dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "frontend/uploads",
+        "to": "uploads",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+.expo/
+.expo-shared/
+android/build/
+ios/build/
+android/app/build/
+dist/
+build/
+*.apk
+*.aab
+*.zip
+*.log
+.env

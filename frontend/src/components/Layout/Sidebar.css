@@ -1,0 +1,131 @@
+/* Modern Sidebar Styles */
+.sidebar {
+    background: #ffffff;
+    width: 60px;
+    height: calc(100vh - 70px);
+    position: fixed;
+    left: 0;
+    top: 70px;
+    overflow-y: auto;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    z-index: 999;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Removed .sidebar.collapsed logic as it is now always compact */
+
+.sidebar-nav {
+    padding: 20px 0;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 24px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+/* Border on the left for active state, or background pill */
+.sidebar-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--primary);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    border-radius: 0 4px 4px 0;
+}
+
+.sidebar-link:hover {
+    background: var(--bg-tertiary);
+    color: var(--primary);
+}
+
+.sidebar-link.active {
+    background: #eff6ff;
+    /* Very light blue background */
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.sidebar-link.active::before {
+    transform: scaleY(1);
+}
+
+.sidebar-link i {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    /* Icon color by default */
+    transition: color 0.3s;
+}
+
+.sidebar-link:hover i,
+.sidebar-link.active i {
+    color: var(--primary);
+}
+
+.sidebar-link span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar.collapsed .sidebar-link {
+    justify-content: center;
+    padding: 14px;
+}
+
+.sidebar.collapsed .sidebar-link span {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-link i {
+    font-size: 20px;
+}
+
+/* Scrollbar Styling */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-400);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        border-right: none;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+}
